@@ -40,11 +40,13 @@ const userChallengeRoutes = require("./routes/userChallenges")
 const homeRoutes = require("./routes/homeRoutes")
 
 // Public
+// Home routes first: their fixed paths (/tips/recent, /events/upcoming, ...)
+// must win over the "/:id" routes in the tips and events routers.
+app.use("/api", homeRoutes)
 app.use("/api/challenges", challengeRoutes)
 app.use("/api/tips", tipRoutes)
 app.use("/api/events", eventRoutes)
 app.use("/api/users", userRoutes)
-app.use("/api", homeRoutes)
 
 // Protected
 app.use("/api/dashboard", verifyFirebaseToken, dashboardRoutes)
